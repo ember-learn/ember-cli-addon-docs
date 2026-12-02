@@ -42,6 +42,69 @@ module('Integration | Modifier | docs-popover', function (hooks) {
     assert.dom('[data-popover]').doesNotExist();
   });
 
+  test('the element is only displayed while it is open as a popover', async function (assert) {
+    await render(hbs`
+      <div popover="manual" class="docs-popover" data-popover>
+        <ul><li>Item</li></ul>
+      </div>
+    `);
+
+    let popover = document.querySelector('[data-popover]');
+    assert.dom(popover).isNotVisible('it is hidden before it is shown');
+
+    popover.showPopover();
+    assert.dom(popover).isVisible();
+
+    popover.hidePopover();
+    assert.dom(popover).isNotVisible('it is hidden again once closed');
+  });
+
+  module('without CSS anchor positioning', function (hooks) {
+    hooks.beforeEach(function () {
+      this.supports = CSS.supports;
+      CSS.supports = () => false;
+    });
+
+    hooks.afterEach(function () {
+      CSS.supports = this.supports;
+    });
+
+    test('it places the popover below the anchor, kept inside the viewport', async function (assert) {
+      await render(hbs`
+        <button type="button" data-anchor style="margin-left: 100px">
+          Anchor
+        </button>
+        <div
+          popover="manual"
+          class="docs-popover"
+          data-popover
+          {{docs-popover anchor="[data-anchor]"}}
+        >
+          <ul style="width: 100vw"><li>Item</li></ul>
+        </div>
+      `);
+
+      let popover = document.querySelector('[data-popover]');
+      let anchorRect = document
+        .querySelector('[data-anchor]')
+        .getBoundingClientRect();
+
+      assert.ok(popover.matches(':popover-open'), 'the popover is open');
+      assert.strictEqual(
+        popover.style.top,
+        `${anchorRect.bottom}px`,
+        'it starts at the bottom of the anchor',
+      );
+      assert.ok(anchorRect.left > 0, 'the anchor is away from the left edge');
+      // This needs the width of the popover, which it only has once shown.
+      assert.strictEqual(
+        popover.style.left,
+        '0px',
+        'a popover as wide as the viewport is pinned to its edge',
+      );
+    });
+  });
+
   test('it calls onClose on outside pointerdown and Escape, but not on the anchor or trigger', async function (assert) {
     let closes = 0;
     this.set('onClose', () => closes++);

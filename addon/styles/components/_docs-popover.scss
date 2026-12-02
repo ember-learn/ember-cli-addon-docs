@@ -22,6 +22,13 @@
   display: flex;
   flex-direction: column;
 
+  // Setting `display` above also replaces the UA rule that hides a popover
+  // until it is shown, so restate it. Browsers without the Popover API drop
+  // this rule and keep displaying the element, which is never "open" there.
+  &:not(:popover-open) {
+    display: none;
+  }
+
   > * {
     min-height: 0;
     overflow-y: auto;

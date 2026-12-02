@@ -30,12 +30,10 @@ export function openAnchoredPopover(
 
   element.dataset.docsPlacement = placement;
 
-  if (anchorElement) {
-    if (supportsAnchorPositioning()) {
-      teardowns.push(linkAnchor(element, anchorElement));
-    } else {
-      teardowns.push(positionManually(element, anchorElement, placement));
-    }
+  let positionsWithCss = supportsAnchorPositioning();
+
+  if (anchorElement && positionsWithCss) {
+    teardowns.push(linkAnchor(element, anchorElement));
   }
 
   if (typeof element.showPopover === 'function') {
@@ -45,6 +43,12 @@ export function openAnchoredPopover(
         element.hidePopover();
       }
     });
+  }
+
+  // After showing it: the fallback measures the popover, and a popover that
+  // is not open is not displayed, so it has no size yet.
+  if (anchorElement && !positionsWithCss) {
+    teardowns.push(positionManually(element, anchorElement, placement));
   }
 
   if (onClose) {
