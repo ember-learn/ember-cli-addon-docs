@@ -65,10 +65,11 @@ export default class DocsDialogModifier extends Modifier {
     }
 
     let handleClose = () => onClose();
-    // A click whose target is the <dialog> element itself landed on its
-    // ::backdrop, i.e. outside the dialog box.
+    // A click on the ::backdrop has the <dialog> element itself as its target,
+    // but so does a click on any part of the dialog box that no child covers
+    // (its padding, or a child's margin), so the coordinates decide.
     let handleClick = (event) => {
-      if (event.target === dialog) {
+      if (event.target === dialog && isOutside(dialog, event)) {
         onClose();
       }
     };
@@ -80,4 +81,10 @@ export default class DocsDialogModifier extends Modifier {
       dialog.removeEventListener('click', handleClick);
     };
   }
+}
+
+function isOutside(element, { clientX, clientY }) {
+  let { top, right, bottom, left } = element.getBoundingClientRect();
+
+  return clientX < left || clientX > right || clientY < top || clientY > bottom;
 }

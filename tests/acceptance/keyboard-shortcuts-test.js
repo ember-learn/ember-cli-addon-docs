@@ -78,8 +78,9 @@ module('Acceptance | Keyboard shortcuts dialog', function (hooks) {
     await pressQuestionMark();
     assert.dom(DIALOG).exists();
 
-    // A click whose target is the <dialog> itself lands on its ::backdrop
-    await click(DIALOG);
+    // A backdrop click targets the <dialog> itself, at a point outside its box
+    let { left, top } = document.querySelector(DIALOG).getBoundingClientRect();
+    await click(DIALOG, { clientX: left, clientY: top - 5 });
     assert.dom(DIALOG).doesNotExist();
   });
 
@@ -88,6 +89,19 @@ module('Acceptance | Keyboard shortcuts dialog', function (hooks) {
     await pressQuestionMark();
 
     await click(`${DIALOG} .docs-fullscreen-modal__body`);
+    assert.dom(DIALOG).exists();
+  });
+
+  test('clicking the empty space below the shortcuts keeps it open', async function (assert) {
+    await visit('/');
+    await pressQuestionMark();
+
+    // The margin under the list is inside the dialog box but belongs to no
+    // child, so the <dialog> is the click target there, as for the backdrop.
+    let { left, bottom, width } = document
+      .querySelector(DIALOG)
+      .getBoundingClientRect();
+    await click(DIALOG, { clientX: left + width / 2, clientY: bottom - 15 });
     assert.dom(DIALOG).exists();
   });
 

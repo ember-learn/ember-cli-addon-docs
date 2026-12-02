@@ -3,6 +3,13 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render, click, settled, waitUntil } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 
+// A backdrop click targets the <dialog> element, at a point outside its box.
+function onBackdrop(selector) {
+  let { left, top } = document.querySelector(selector).getBoundingClientRect();
+
+  return { clientX: left, clientY: top - 5 };
+}
+
 module('Integration | Modifier | docs-dialog', function (hooks) {
   setupRenderingTest(hooks);
 
@@ -90,9 +97,12 @@ module('Integration | Modifier | docs-dialog', function (hooks) {
     await click('[data-inside]');
     assert.strictEqual(closes, 0, 'a click inside does not close');
 
-    // A click dispatched on the <dialog> element itself is what a backdrop
-    // click looks like: the target is the dialog, not one of its children.
+    // The dialog is the target of a click on its own padding too. Without
+    // coordinates, click() dispatches just inside the element's top left.
     await click('[data-dialog]');
+    assert.strictEqual(closes, 0, 'a click on the dialog box does not close');
+
+    await click('[data-dialog]', onBackdrop('[data-dialog]'));
     assert.strictEqual(closes, 1, 'a backdrop click closes');
   });
 
@@ -117,7 +127,7 @@ module('Integration | Modifier | docs-dialog', function (hooks) {
 
     this.set('onClose', () => secondCloses++);
     await settled();
-    await click('[data-dialog]');
+    await click('[data-dialog]', onBackdrop('[data-dialog]'));
 
     assert.strictEqual(showModalCalls, 0, 'showModal was not called again');
     assert.true(dialog.open, 'the dialog stayed open');
