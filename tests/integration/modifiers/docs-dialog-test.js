@@ -29,6 +29,39 @@ module('Integration | Modifier | docs-dialog', function (hooks) {
     assert.dom('[data-dialog]').doesNotExist();
   });
 
+  test('it returns focus to the previously focused element when it stops being rendered', async function (assert) {
+    this.set('isOpen', false);
+
+    await render(hbs`
+      <button type="button" data-opener>Open</button>
+      {{#if this.isOpen}}
+        <dialog tabindex="-1" data-dialog {{docs-dialog onClose=this.onClose}}>
+          <button type="button" data-inside>Inside</button>
+        </dialog>
+      {{/if}}
+    `);
+
+    let opener = document.querySelector('[data-opener]');
+    opener.focus();
+
+    this.set('isOpen', true);
+    await settled();
+    assert.strictEqual(
+      document.activeElement,
+      document.querySelector('[data-dialog]'),
+      'the dialog has focus while it is open',
+    );
+
+    // The dialog is still open here: nothing called dialog.close()
+    this.set('isOpen', false);
+    await settled();
+    assert.strictEqual(
+      document.activeElement,
+      opener,
+      'focus is back on the element that had it',
+    );
+  });
+
   test('it calls onClose when the dialog closes natively', async function (assert) {
     let closes = 0;
     this.set('onClose', () => closes++);

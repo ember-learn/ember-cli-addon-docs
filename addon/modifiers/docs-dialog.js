@@ -17,19 +17,42 @@ import { registerDestructor } from '@ember/destroyable';
   browsers that do not support `closedby`; the caller is expected to stop
   rendering the dialog in response.
 
+  Focus goes back to the element that had it before the dialog opened,
+  whichever way the dialog goes away.
+
   @class DocsDialogModifier
   @private
 */
 export default class DocsDialogModifier extends Modifier {
   _removeListeners = null;
+  _previouslyFocused = null;
 
   constructor(owner, args) {
     super(owner, args);
-    registerDestructor(this, () => this._removeListeners?.());
+    registerDestructor(this, () => {
+      this._removeListeners?.();
+      this._restoreFocus();
+    });
+  }
+
+  // The browser only hands focus back in `dialog.close()`. When the caller
+  // stops rendering a dialog that is still open (the close button does), the
+  // focused element is removed with it and focus falls back to <body>.
+  _restoreFocus() {
+    let previouslyFocused = this._previouslyFocused;
+    this._previouslyFocused = null;
+
+    let { activeElement } = document;
+    let focusWasLost = !activeElement || activeElement === document.body;
+
+    if (focusWasLost && previouslyFocused?.isConnected) {
+      previouslyFocused.focus({ preventScroll: true });
+    }
   }
 
   modify(dialog, positional, { onClose }) {
     if (!dialog.open) {
+      this._previouslyFocused = document.activeElement;
       dialog.showModal();
       dialog.focus();
     }

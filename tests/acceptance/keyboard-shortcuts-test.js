@@ -117,4 +117,27 @@ module('Acceptance | Keyboard shortcuts dialog', function (hooks) {
     await pressQuestionMark();
     assert.dom(DIALOG).exists('it can be reopened afterwards');
   });
+
+  test('closing it returns focus to where it was', async function (assert) {
+    await visit('/');
+
+    let link = document.querySelector('header a');
+    link.focus();
+
+    await pressQuestionMark();
+    await click('[data-test-docs-keyboard-shortcuts-close]');
+    assert.strictEqual(
+      document.activeElement,
+      link,
+      'the close button returns focus',
+    );
+
+    await pressQuestionMark();
+    await pressQuestionMark();
+    assert.strictEqual(
+      document.activeElement,
+      link,
+      'pressing ? again returns focus',
+    );
+  });
 });
