@@ -38,6 +38,43 @@ module('Acceptance | Search', function (hooks) {
     assert.strictEqual(currentURL(), '/docs/api/components/docs-hero');
   });
 
+  test('keyboard navigation keeps the selected result in view', async function (assert) {
+    await visit('/');
+    await fillIn(INPUT, 'docs');
+    await waitFor('[data-test-search-result]', { timeout: 2000 });
+
+    let list = document.querySelector(RESULTS);
+    let results = [...list.children];
+    let first = results[0];
+    let last = results[results.length - 1];
+
+    // Leave room for one result at a time, like a short viewport would
+    let tallest = Math.max(...results.map((result) => result.offsetHeight));
+    document.querySelector(POPOVER).style.maxHeight = `${tallest + 10}px`;
+
+    let isInView = (result) => {
+      let listRect = list.getBoundingClientRect();
+      let rect = result.getBoundingClientRect();
+
+      return rect.top >= listRect.top - 1 && rect.bottom <= listRect.bottom + 1;
+    };
+    let press = (key) => triggerEvent(INPUT, 'keydown', { key, code: key });
+
+    assert.ok(results.length > 2, 'there are several results');
+    assert.false(isInView(last), 'the last result starts out of view');
+
+    for (let i = 1; i < results.length; i++) {
+      await press('ArrowDown');
+    }
+    assert.true(isInView(last), 'selecting the last result scrolls to it');
+    assert.false(isInView(first), 'the first result is now out of view');
+
+    for (let i = 1; i < results.length; i++) {
+      await press('ArrowUp');
+    }
+    assert.true(isInView(first), 'selecting the first result scrolls back');
+  });
+
   module('results popover', function (hooks) {
     hooks.beforeEach(async function () {
       await visit('/');

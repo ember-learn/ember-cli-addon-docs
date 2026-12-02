@@ -17,6 +17,7 @@
       <ul
         class="docs-w-76 docs-bg-white docs-shadow-md"
         data-test-search-result-list
+        {{this.registerList}}
       >
         {{#each (take 5 this.searchResults) as |result index|}}
           <li>
