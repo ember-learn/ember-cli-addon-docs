@@ -9,7 +9,7 @@ ember-cli-addon-docs
 Compatibility
 ------------------------------------------------------------------------------
 
-* Ember.js v4.8 or above
+* Ember.js v4.12 or above
 * Ember CLI v4.8 or above
 * Node.js v22.21.1 or above
 

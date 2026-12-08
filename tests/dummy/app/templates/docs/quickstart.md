@@ -26,16 +26,14 @@ Open `tests/dummy/app/router.js` and replace the standard EmberRouter with the A
     import AddonDocsRouter, { docsRoute } from 'ember-cli-addon-docs/router';
     import config from './config/environment';
 
-    const Router = AddonDocsRouter.extend({
-      location: config.locationType,
-      rootURL: config.rootURL,
-    });
+    export default class Router extends AddonDocsRouter {
+      location = config.locationType;
+      rootURL = config.rootURL;
+    }
 
     Router.map(function() {
       docsRoute(this, function() { /_ Your docs routes go here _/ });
     });
-
-    export default Router;
 </DocsSnippet>
 
 ## 4. Start developing your dummy app
