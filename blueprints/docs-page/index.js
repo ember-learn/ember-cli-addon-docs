@@ -1,6 +1,6 @@
 const path = require('path');
 const fs = require('fs');
-const chalk = require('chalk');
+const { default: chalk } = require('chalk');
 const padStart = require('pad-start');
 const EmberRouterGenerator = require('ember-router-generator');
 const stringUtil = require('ember-cli-string-utils');
