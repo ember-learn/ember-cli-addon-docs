@@ -169,11 +169,11 @@ importers:
         specifier: ^2.3.9
         version: 2.3.9
       marked:
-        specifier: ^11.2.0
-        version: 11.2.0
+        specifier: ^17.0.6
+        version: 17.0.6
       marked-highlight:
         specifier: ^2.2.4
-        version: 2.2.4(marked@11.2.0)
+        version: 2.2.4(marked@17.0.6)
       node-html-parser:
         specifier: ^6.1.13
         version: 6.1.13
@@ -6049,9 +6049,9 @@ packages:
     peerDependencies:
       marked: '>=4 <19'
 
-  marked@11.2.0:
-    resolution: {integrity: sha512-HR0m3bvu0jAPYiIvLUUQtdg1g6D247//lvcekpHO1WMvbwDlwSkZAX9Lw4F4YHE1T0HaaNve0tuAWuV1UJ6vtw==}
-    engines: {node: '>= 18'}
+  marked@17.0.6:
+    resolution: {integrity: sha512-gB0gkNafnonOw0obSTEGZTT86IuhILt2Wfx0mWH/1Au83kybTayroZ/V6nS25mN7u8ASy+5fMhgB3XPNrOZdmA==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   matcher-collection@1.1.2:
@@ -16244,11 +16244,11 @@ snapshots:
       mdurl: 1.0.1
       uc.micro: 1.0.6
 
-  marked-highlight@2.2.4(marked@11.2.0):
+  marked-highlight@2.2.4(marked@17.0.6):
     dependencies:
-      marked: 11.2.0
+      marked: 17.0.6
 
-  marked@11.2.0: {}
+  marked@17.0.6: {}
 
   matcher-collection@1.1.2:
     dependencies:

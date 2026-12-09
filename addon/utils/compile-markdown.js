@@ -205,21 +205,23 @@ class HBSRenderer extends marked.Renderer {
     this.config = config || {};
   }
 
-  codespan() {
-    return this._processCode(super.codespan.apply(this, arguments));
+  codespan(token) {
+    return this._processCode(super.codespan(token));
   }
 
-  code() {
-    let code = this._processCode(super.code.apply(this, arguments));
+  code(token) {
+    let code = this._processCode(super.code(token));
 
     return code.replace(/^<pre>/, '<pre class="docs-md__code">');
   }
 
   // Unescape markdown escaping in general, since it can interfere with
   // Handlebars templating
-  text() {
-    let text = super.text.apply(this, arguments);
-    if (this.config.targetHandlebars) {
+  text(token) {
+    let text = super.text(token);
+    // Text tokens with child tokens (e.g. tight list items) are rendered by
+    // the child renderers, which already handled escaping for us.
+    if (this.config.targetHandlebars && !token.tokens) {
       text = text
         .replace(/&amp;/g, '&')
         .replace(/&lt;/g, '<')
@@ -243,7 +245,8 @@ class HBSRenderer extends marked.Renderer {
     return string.replace(/{{/g, '&#123;&#123;').replace(/}}/g, '&#125;&#125;');
   }
 
-  heading(text, level) {
+  heading({ tokens, depth: level }) {
+    let text = this.parser.parseInline(tokens);
     let id = text
       .toLowerCase()
       .replace(/<\/?.*?>/g, '')
@@ -258,7 +261,9 @@ class HBSRenderer extends marked.Renderer {
     `;
   }
 
-  list(text, ordered) {
+  list({ ordered, items }) {
+    let text = items.map((item) => this.listitem(item)).join('');
+
     if (ordered) {
       return `
         <ol class="docs-list-decimal">${text}</ol>
@@ -270,30 +275,42 @@ class HBSRenderer extends marked.Renderer {
     }
   }
 
-  table(header, body) {
+  table({ header, rows }) {
+    let headerRow = this.tablerow({
+      text: header.map((cell) => this.tablecell(cell)).join(''),
+    });
+    let body = rows
+      .map((row) =>
+        this.tablerow({
+          text: row.map((cell) => this.tablecell(cell)).join(''),
+        }),
+      )
+      .join('');
+
     if (body) body = '<tbody>' + body + '</tbody>';
 
     return (
       '<table class="docs-table-auto">\n' +
       '<thead>\n' +
-      header +
+      headerRow +
       '</thead>\n' +
       body +
       '</table>\n'
     );
   }
 
-  tablerow(content) {
-    return '<tr class="docs-table-row">\n' + content + '</tr>\n';
+  tablerow({ text }) {
+    return '<tr class="docs-table-row">\n' + text + '</tr>\n';
   }
 
-  tablecell(content, flags) {
-    let type = flags.header ? 'th' : 'td';
-    let tag = flags.align
+  tablecell({ tokens, header, align }) {
+    let content = this.parser.parseInline(tokens);
+    let type = header ? 'th' : 'td';
+    let tag = align
       ? '<' +
         type +
         ' align="' +
-        flags.align +
+        align +
         '" class="docs-border docs-px-4 docs-py-2">'
       : '<' + type + ' class="docs-border docs-px-4 docs-py-2">';
     return tag + content + '</' + type + '>\n';
@@ -303,11 +320,13 @@ class HBSRenderer extends marked.Renderer {
     return `<hr class="docs-md__hr">`;
   }
 
-  blockquote(text) {
+  blockquote({ tokens }) {
+    let text = this.parser.parse(tokens);
     return `<blockquote class="docs-md__blockquote">${text}</blockquote>`;
   }
 
-  link(href, title, text) {
+  link({ href, title, tokens }) {
+    let text = this.parser.parseInline(tokens);
     let titleAttribute = title ? `title="${title}"` : '';
     return `<a href="${href}" ${titleAttribute} class="docs-md__a">${text}</a>`;
   }

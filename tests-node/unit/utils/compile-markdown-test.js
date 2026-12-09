@@ -256,4 +256,17 @@ describe('Unit | compile-markdown', function (hooks) {
 
     assert.equal(result, expected);
   });
+
+  it('keeps code spans escaped inside tight list items', function () {
+    let input = stripIndent`
+      - Use \`<LinkTo/>\` & 'quotes'
+    `;
+
+    let result = compileMarkdown(input, { targetHandlebars: true });
+
+    assert.include(
+      result,
+      `<li>Use <code>&lt;LinkTo/&gt;</code> & 'quotes'</li>`,
+    );
+  });
 });
