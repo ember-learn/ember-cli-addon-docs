@@ -1,5 +1,5 @@
 .docs-btn {
-  @apply docs-bg-grey-light docs-border-b-2 docs-border-grey-dark docs-py-2 docs-px-4 docs-outline-none;
+  @apply docs-bg-grey-light docs-border-b-2 docs-border-grey-dark docs-py-2 docs-px-4 docs-outline-hidden;
 }
 
 .docs-btn:hover {
@@ -7,5 +7,5 @@
 }
 
 .docs-btn:focus {
-  @apply docs-outline-none;
+  @apply docs-outline-hidden;
 }

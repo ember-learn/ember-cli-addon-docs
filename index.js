@@ -11,6 +11,7 @@ const walkSync = require('walk-sync');
 
 const LATEST_VERSION_NAME = '-latest';
 const styleDir = path.join(__dirname, 'addon', 'styles');
+let tailwindContent = [path.join(__dirname, 'addon')];
 
 module.exports = {
   name: require('./package').name,
@@ -36,9 +37,11 @@ module.exports = {
               includePaths: [styleDir],
             },
           },
-          require('tailwindcss')(
-            path.join(__dirname, 'addon', 'styles', 'tailwind.config.js'),
-          ),
+          require('./lib/tailwind/postcss-plugin')({
+            // Generate the `docs-` utilities used by AddonDocs' own templates
+            // and by the project being documented.
+            content: () => tailwindContent,
+          }),
         ],
       },
     },
@@ -183,6 +186,24 @@ module.exports = {
     }
 
     includer.options.snippetExtensions = snippetExtensions;
+
+    tailwindContent = [path.join(__dirname, 'addon'), this.project.root];
+
+    // Rebuild the styles when the docs app's templates change, so `docs-`
+    // utilities newly used there are generated during `ember serve`.
+    let watchedDirs = [
+      path.join(
+        this.project.root,
+        this._documentingAddonAt() ? 'app' : path.join('tests', 'dummy', 'app'),
+      ),
+    ];
+    if (this.project.root === __dirname) {
+      watchedDirs.push(path.join(__dirname, 'addon'));
+    }
+    Object.assign(this.options.postcssOptions.compile, {
+      includePaths: watchedDirs.filter((dir) => fs.existsSync(dir)),
+      cacheInclude: [/\.(css|scss|sass|hbs|js|ts|gjs|gts|md|html)$/],
+    });
 
     // This must come after we add our own options above, or else other addons won't see them.
     this._super.included.apply(this, arguments);

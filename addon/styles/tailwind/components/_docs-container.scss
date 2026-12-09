@@ -2,7 +2,7 @@
   @apply docs-px-4 docs-max-w-site-container docs-mx-auto;
 }
 
-@media (min-width: theme('screens.md')) {
+@media (min-width: 768px) {
   .docs-container {
     @apply docs-px-6;
   }

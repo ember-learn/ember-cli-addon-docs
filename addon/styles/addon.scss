@@ -1,6 +1,7 @@
 @use "sass:meta";
+// Compiled by lib/tailwind/postcss-plugin.js: `base` is the AddonDocs theme
+// plus Tailwind's preflight, `utilities` the `docs-` utilities in use.
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
 
 @include meta.load-css('tailwind/components/docs-brand-colors');

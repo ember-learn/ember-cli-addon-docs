@@ -58,7 +58,7 @@
 }
 
 .docs-md__a {
-  @apply docs-text-brand docs-no-underline;
+  @apply docs-text-brand-var docs-no-underline;
 }
 .docs-md__a:hover,
 .docs-md__a:focus {

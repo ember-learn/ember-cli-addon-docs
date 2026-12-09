@@ -1,0 +1,62 @@
+/*
+  Base styles from Tailwind CSS v1's preflight (and the browser defaults it
+  kept) that Tailwind v4's preflight changed, restored so AddonDocs looks the
+  same as it did on Tailwind v1.
+  See https://tailwindcss.com/docs/upgrade-guide#preflight-changes
+*/
+
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: #dae1e7;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a0aec0;
+}
+
+/*
+  Tailwind v1 only reset the font family, size and line height of form
+  controls, and left their weight, letter spacing and background, table cell
+  padding and the box model of <hr> to the browser.
+*/
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-style: revert;
+  font-weight: revert;
+  letter-spacing: revert;
+}
+
+input,
+optgroup,
+select,
+textarea {
+  background-color: revert;
+}
+
+td,
+th {
+  padding: 1px;
+}
+
+hr {
+  box-sizing: content-box;
+  overflow: visible;
+  color: revert;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus {
+  outline: 1px dotted;
+  outline: 5px auto -webkit-focus-ring-color;
+}

@@ -1,0 +1,186 @@
+/*
+  Tailwind CSS v4 theme for AddonDocs, used by `postcss-plugin.js`.
+
+  It replaces Tailwind's default theme entirely (`--*: initial`) with the
+  scales AddonDocs used on Tailwind v1, so the same `docs-` utilities are
+  generated with the same values. Each utility only looks up its own
+  namespace (`--padding-*`, `--width-*`, ...), and there's no `--spacing`
+  multiplier, so classes that didn't exist on Tailwind v1 aren't generated.
+
+  Utilities keep the `docs-` class prefix (`docs-flex`, `md:docs-px-4`,
+  `hover:docs-bg-black`).
+*/
+@theme prefix(docs) {
+  --*: initial;
+
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+
+  --color-transparent: transparent;
+  --color-inherit: inherit;
+  --color-black: #22292f;
+  --color-grey-darkest: #3d4852;
+  --color-grey-darker: #606f7b;
+  --color-grey-dark: #8795a1;
+  --color-grey: #b8c2cc;
+  --color-grey-light: #dae1e7;
+  --color-grey-lighter: #f1f5f8;
+  --color-grey-lightest: #f8fafc;
+  --color-white: white;
+  --color-yellow: #ffed4a;
+  --color-code-base: #282c34;
+  --color-brand-var: var(--brand-primary, #e04e39);
+
+  /* https://github.com/system-fonts/modern-font-stacks#old-style */
+  --font-title:
+    "Iowan Old Style", "Palentino Linotype", "URW Palladio L", "P052", serif;
+  --font-sans:
+    system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  --font-serif:
+    Constantia, Lucida Bright, Lucidabright, Lucida Serif, Lucida, DejaVu Serif,
+    Bitstream Vera Serif, Liberation Serif, Georgia, serif;
+  --font-mono: Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+
+  /* Used by Tailwind's preflight. Tailwind doesn't prefix `var()`s here. */
+  --default-font-family: var(--docs-font-sans);
+  --default-mono-font-family: var(--docs-font-mono);
+
+  --text-xxs: 0.75rem;
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-large-1: 1.125rem;
+  --text-large-2: 1.25rem;
+  --text-large-3: 1.375rem;
+  --text-large-4: 1.5rem;
+  --text-large-5: 1.875rem;
+  --text-large-6: 2.25rem;
+  --text-large-7: 2.625rem;
+  --text-jumbo-1: 3.75rem;
+  --text-jumbo-2: 4.625rem;
+  --text-jumbo-3: 5.375rem;
+
+  --font-weight-hairline: 100;
+  --font-weight-thin: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-small: 1.45;
+  --leading-normal: 1.625;
+  --leading-loose: 2;
+
+  --tracking-tight: -0.2px;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 1px 0 rgb(116 129 141 / 10%);
+  --shadow: 0 2px 4px 0 rgb(0 0 0 / 10%);
+  --shadow-md: 0 4px 8px 0 rgb(0 0 0 / 12%), 0 2px 4px 0 rgb(0 0 0 / 8%);
+  --shadow-lg: 0 15px 30px 0 rgb(0 0 0 / 11%), 0 5px 15px 0 rgb(0 0 0 / 8%);
+  --shadow-none: none;
+  --inset-shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 6%);
+
+  --inset-0: 0;
+
+  --width-site-container: 1400px;
+  --width-px: 1px;
+  --width-1: 0.25rem;
+  --width-2: 0.5rem;
+  --width-3: 0.75rem;
+  --width-4: 1rem;
+  --width-6: 1.5rem;
+  --width-8: 2rem;
+  --width-10: 2.5rem;
+  --width-12: 3rem;
+  --width-16: 4rem;
+  --width-24: 6rem;
+  --width-32: 8rem;
+  --width-48: 12rem;
+  --width-56: 14rem;
+  --width-64: 16rem;
+  --width-72: 18rem;
+  --width-76: 19rem;
+  --width-90\%: 90%;
+
+  --height-px: 1px;
+  --height-1: 0.25rem;
+  --height-2: 0.5rem;
+  --height-3: 0.75rem;
+  --height-4: 1rem;
+  --height-6: 1.5rem;
+  --height-8: 2rem;
+  --height-10: 2.5rem;
+  --height-12: 3rem;
+  --height-16: 4rem;
+  --height-24: 6rem;
+  --height-32: 8rem;
+  --height-48: 12rem;
+  --height-64: 16rem;
+
+  --min-width-0: 0;
+  --min-height-0: 0;
+
+  --max-width-site-container: 1400px;
+  --max-width-measure-byline: 12rem;
+  --max-width-xxs: 17rem;
+  --max-width-xs: 20rem;
+  --max-width-sm: 30rem;
+  --max-width-md: 40rem;
+  --max-width-lg: 50rem;
+  --max-width-xl: 60rem;
+  --max-width-2xl: 70rem;
+  --max-width-3xl: 80rem;
+  --max-width-4xl: 90rem;
+  --max-width-5xl: 100rem;
+  --max-width-2\/3: 66.67%;
+
+  --padding-px: 1px;
+  --padding-0: 0;
+  --padding-1: 0.25rem;
+  --padding-2: 0.5rem;
+  --padding-3: 0.75rem;
+  --padding-4: 1rem;
+  --padding-5: 1.25rem;
+  --padding-6: 1.5rem;
+  --padding-8: 2rem;
+  --padding-16: 4rem;
+  --padding-20: 5rem;
+
+  --margin-px: 1px;
+  --margin-2px: 2px;
+  --margin-0: 0;
+  --margin-1: 0.25rem;
+  --margin-2: 0.5rem;
+  --margin-3: 0.75rem;
+  --margin-4: 1rem;
+  --margin-6: 1.5rem;
+  --margin-8: 2rem;
+  --margin-12: 3rem;
+  --margin-16: 4rem;
+  --margin-20: 5rem;
+}
+
+/* Tailwind v1 utilities that were renamed or removed in later versions. */
+@utility whitespace-no-wrap {
+  white-space: nowrap;
+}
+
+@utility scrolling-touch {
+  -webkit-overflow-scrolling: touch;
+}
