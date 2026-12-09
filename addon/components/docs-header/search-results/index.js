@@ -4,6 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { keyResponder, onKey } from 'ember-keyboard';
 import { task } from 'ember-concurrency';
+import { modifier } from 'ember-modifier';
 import { addonDocsConfig } from 'ember-cli-addon-docs/-private/config';
 
 @keyResponder
@@ -135,6 +136,7 @@ export default class DocsHeaderSearchResults extends Component {
 
     if (hasSearchResults && !lastResultIsSelected) {
       this.selectedIndex = this.selectedIndex + 1;
+      this.scrollSelectedResultIntoView();
     }
   }
 
@@ -146,11 +148,32 @@ export default class DocsHeaderSearchResults extends Component {
 
     if (hasSearchResults && !firstResultIsSelected) {
       this.selectedIndex = this.selectedIndex - 1;
+      this.scrollSelectedResultIntoView();
     }
   }
 
   @action
   selectResult(index) {
     this.selectedIndex = index;
+  }
+
+  listElement = null;
+
+  registerList = modifier((element) => {
+    this.listElement = element;
+
+    return () => {
+      if (this.listElement === element) {
+        this.listElement = null;
+      }
+    };
+  });
+
+  // The list scrolls when it does not fit below the search box. Only keyboard
+  // navigation needs this: a result selected by hovering is under the pointer.
+  scrollSelectedResultIntoView() {
+    let selectedResult = this.listElement?.children[this.selectedIndex];
+
+    selectedResult?.scrollIntoView({ block: 'nearest' });
   }
 }

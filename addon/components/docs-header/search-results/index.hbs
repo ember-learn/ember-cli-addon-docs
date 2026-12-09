@@ -4,17 +4,20 @@
   ...attributes
 >
   {{#if (and this.trimmedQuery this.search.isIdle)}}
-    <DocsModalDialog
-      @tetherTarget="[data-search-box]"
-      @attachment="top left"
-      @clickOutsideToClose={{true}}
-      @onClose={{@onClose}}
-      @targetAttachment="bottom left"
-      @constraints={{array (hash to="window" attachment="together" pin=true)}}
+    <div
+      popover="manual"
+      class="docs-popover"
+      data-test-docs-search-results
+      {{docs-popover
+        anchor="[data-search-box]"
+        placement="bottom-start"
+        onClose=@onClose
+      }}
     >
       <ul
         class="docs-w-76 docs-bg-white docs-shadow-md"
         data-test-search-result-list
+        {{this.registerList}}
       >
         {{#each (take 5 this.searchResults) as |result index|}}
           <li>
@@ -34,6 +37,6 @@
           </li>
         {{/each}}
       </ul>
-    </DocsModalDialog>
+    </div>
   {{/if}}
 </div>
