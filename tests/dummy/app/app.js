@@ -5,11 +5,11 @@ import config from 'dummy/config/environment';
 import { registerWarnHandler } from '@ember/debug';
 
 // BEGIN-SNIPPET sample-snippet.js
-const App = Application.extend({
-  modulePrefix: config.modulePrefix,
-  podModulePrefix: config.podModulePrefix,
-  Resolver,
-});
+export default class App extends Application {
+  modulePrefix = config.modulePrefix;
+  podModulePrefix = config.podModulePrefix;
+  Resolver = Resolver;
+}
 // END-SNIPPET
 
 loadInitializers(App, config.modulePrefix);
@@ -19,5 +19,3 @@ registerWarnHandler(function (message, { id }, next) {
     next(...arguments);
   }
 });
-
-export default App;

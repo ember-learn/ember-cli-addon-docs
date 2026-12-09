@@ -1,5 +1,5 @@
 import { A } from '@ember/array';
-import Service, { inject as service } from '@ember/service';
+import Service, { service } from '@ember/service';
 import { assert } from '@ember/debug';
 import { tracked } from '@glimmer/tracking';
 import { cached } from 'tracked-toolbox';
