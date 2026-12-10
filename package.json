@@ -136,7 +136,7 @@
     "ember-resolver": "^13.3.0",
     "ember-source": "~6.2.0",
     "ember-source-channel-url": "^3.0.0",
-    "ember-template-lint": "^6.1.0",
+    "ember-template-lint": "^7.9.4",
     "ember-test-selectors": "^7.1.0",
     "ember-try": "^3.0.0",
     "eslint": "^9.39.5",
