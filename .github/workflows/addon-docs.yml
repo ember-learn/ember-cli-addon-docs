@@ -9,6 +9,11 @@ on:
       - "**"
 jobs:
   build:
+    # shared with the deploy-docs job in publish.yml so two deploys never push
+    # to gh-pages at the same time
+    concurrency:
+      group: deploy-docs
+      cancel-in-progress: false
     env:
       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
     runs-on: ubuntu-latest

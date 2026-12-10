@@ -111,7 +111,6 @@
     "@ember/test-waiters": "^4.1.2",
     "@embroider/test-setup": "^4.0.0",
     "@eslint/js": "^9.39.5",
-    "@release-it-plugins/lerna-changelog": "^8.0.1",
     "broccoli-asset-rev": "^3.0.0",
     "chai": "^6.3.0",
     "common-tags": "^1.8.2",
@@ -153,7 +152,7 @@
     "prettier-plugin-ember-template-tag": "^2.1.8",
     "qunit": "^2.26.0",
     "qunit-dom": "^3.6.0",
-    "release-it": "^19.2.4",
+    "release-plan": "^0.20.1",
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^36.0.1",
     "stylelint-prettier": "^5.1.0",
@@ -209,20 +208,5 @@
       "ember-svg-jar",
       "ember-code-snippet"
     ]
-  },
-  "release-it": {
-    "plugins": {
-      "@release-it-plugins/lerna-changelog": {
-        "infile": "CHANGELOG.md",
-        "launchEditor": true
-      }
-    },
-    "git": {
-      "tagName": "v${version}"
-    },
-    "github": {
-      "release": true,
-      "tokenRef": "GITHUB_AUTH"
-    }
   }
 }
