@@ -2,6 +2,7 @@
 import Service from '@ember/service';
 import { getOwner } from '@ember/application';
 import { tracked } from '@glimmer/tracking';
+import { waitForPromise } from '@ember/test-waiters';
 import { getRootURL } from 'ember-cli-addon-docs/-private/config';
 
 import Project from '../models/project';
@@ -37,7 +38,7 @@ export default class DocsStoreService extends Service {
 
     if (type === 'project') {
       if (!this._fetches[id]) {
-        this._fetches[id] = this._fetchProject(id);
+        this._fetches[id] = waitForPromise(this._fetchProject(id));
       }
       return this._fetches[id];
     }

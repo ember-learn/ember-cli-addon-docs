@@ -1,6 +1,7 @@
 import Service from '@ember/service';
 import { getOwner } from '@ember/application';
 import lunr from 'lunr';
+import { waitForPromise } from '@ember/test-waiters';
 import { task } from 'ember-concurrency';
 import {
   getAddonDocsConfig,
@@ -99,8 +100,9 @@ export default class DocsSearch extends Service {
         return this._searchIndex;
       }
 
-      let response = await fetch(this._indexURL);
-      let json = await response.json();
+      let json = await waitForPromise(
+        fetch(this._indexURL).then((response) => response.json()),
+      );
 
       this._searchIndex = {
         index: Index.load(json.index),
