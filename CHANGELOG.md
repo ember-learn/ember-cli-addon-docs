@@ -1,5 +1,32 @@
 # Changelog
 
+## Release (2026-12-11)
+
+
+
+#### :boom: Breaking Change
+* [#1710](https://github.com/ember-learn/ember-cli-addon-docs/pull/1710) Replace ember-modal-dialog with native <dialog> and Popover API ([@andreisebastianc](https://github.com/andreisebastianc))
+* [#1709](https://github.com/ember-learn/ember-cli-addon-docs/pull/1709) migrate from inject to service named import in @ember/service ([@jelhan](https://github.com/jelhan))
+* [#1700](https://github.com/ember-learn/ember-cli-addon-docs/pull/1700) Require ember >= 4.8 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+
+#### :house: Internal
+* [#1726](https://github.com/ember-learn/ember-cli-addon-docs/pull/1726) Upgrade tailwindcss to v3 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1724](https://github.com/ember-learn/ember-cli-addon-docs/pull/1724) Switch releases to release-plan ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1720](https://github.com/ember-learn/ember-cli-addon-docs/pull/1720) Remove unused @fullhuman/postcss-purgecss ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1719](https://github.com/ember-learn/ember-cli-addon-docs/pull/1719) Upgrade ember-template-lint to v7 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1718](https://github.com/ember-learn/ember-cli-addon-docs/pull/1718) Upgrade marked to v17 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1716](https://github.com/ember-learn/ember-cli-addon-docs/pull/1716) Upgrade chai to v6 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1717](https://github.com/ember-learn/ember-cli-addon-docs/pull/1717) Upgrade chalk to v5 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1721](https://github.com/ember-learn/ember-cli-addon-docs/pull/1721) Fix flaky search tests by tracking fetches with test waiters ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1715](https://github.com/ember-learn/ember-cli-addon-docs/pull/1715) Update dependencies to latest in-range versions ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1714](https://github.com/ember-learn/ember-cli-addon-docs/pull/1714) Fix compatibility with Ember 7 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+* [#1692](https://github.com/ember-learn/ember-cli-addon-docs/pull/1692) ember-cli-update to 6.2.3 ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+
+#### Committers: 3
+- Andrei Sebastian Cîmpean ([@andreisebastianc](https://github.com/andreisebastianc))
+- Jeldrik Hanschke ([@jelhan](https://github.com/jelhan))
+- Robbie Wagner ([@RobbieTheWagner](https://github.com/RobbieTheWagner))
+
 
 
 
