@@ -48,7 +48,7 @@ Ember Octane components and services that consuming addons use in their doc site
 
 - **Components:** `docs-viewer`, `docs-header`, `docs-hero`, `docs-demo`, `docs-snippet`, `docs-code-highlight`, `api/` (API doc viewer components), etc.
 - **Services:** `docs-routes` (navigation), `docs-search` (lunr-based search), `project-version` (version management)
-- **Styles:** Uses Tailwind CSS 1.x compiled via PostCSS/Sass pipeline
+- **Styles:** Uses Tailwind CSS 3.x (`docs-` prefix) compiled via PostCSS/Sass pipeline; `_setupTailwind` in `index.js` points Tailwind's content at the addon and the docs app
 
 ### App Re-exports (app/)
 
