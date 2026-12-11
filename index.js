@@ -36,9 +36,7 @@ module.exports = {
               includePaths: [styleDir],
             },
           },
-          require('tailwindcss')(
-            path.join(__dirname, 'addon', 'styles', 'tailwind.config.js'),
-          ),
+          // tailwindcss is added in `included`, once we know the docs app
         ],
       },
     },
@@ -183,6 +181,8 @@ module.exports = {
     }
 
     includer.options.snippetExtensions = snippetExtensions;
+
+    this._setupTailwind();
 
     // This must come after we add our own options above, or else other addons won't see them.
     this._super.included.apply(this, arguments);
@@ -356,6 +356,32 @@ module.exports = {
   // returns the absolute path to the addon we're documenting when
   // ember-cli-addon-docs is being used by an *app* (not an addon) that has
   // explicitly set `documentingAddonAt`.
+  // Tailwind only generates the `docs-` utilities it finds in its content
+  // files: AddonDocs' own templates and the docs app's. The style build also
+  // watches those directories, so utilities newly used there are generated
+  // during `ember serve`.
+  _setupTailwind() {
+    let docsApp = this._documentingAddonAt()
+      ? path.join(this.project.root, 'app')
+      : path.join(this.project.root, 'tests', 'dummy', 'app');
+    let contentDirs = [path.join(__dirname, 'addon'), docsApp].filter((dir) =>
+      fs.existsSync(dir),
+    );
+
+    let compile = this.options.postcssOptions.compile;
+    compile.plugins = [
+      compile.plugins[0],
+      require('tailwindcss')({
+        ...require('./addon/styles/tailwind.config'),
+        content: contentDirs.map((dir) =>
+          path.join(dir, '**', '*.{hbs,js,ts,gjs,gts,md,html}'),
+        ),
+      }),
+    ];
+    compile.includePaths = contentDirs;
+    compile.cacheInclude = [/\.(css|scss|sass|hbs|js|ts|gjs|gts|md|html)$/];
+  },
+
   _documentingAddonAt() {
     if (this._cachedDocumentingAddonAt === undefined && this.app) {
       if (

@@ -338,7 +338,7 @@ module.exports = {
     */
 
     borderWidth: {
-      default: '1px',
+      DEFAULT: '1px',
       0: '0',
       2: '2px',
       4: '4px',
@@ -364,7 +364,7 @@ module.exports = {
     */
 
     borderColor: (theme) => ({
-      default: theme('colors.grey-light'),
+      DEFAULT: theme('colors.grey-light'),
       ...theme('colors'),
     }),
 
@@ -388,7 +388,7 @@ module.exports = {
     borderRadius: {
       none: '0',
       sm: '.125rem',
-      default: '.25rem',
+      DEFAULT: '.25rem',
       lg: '.5rem',
       full: '9999px',
     },
@@ -675,7 +675,7 @@ module.exports = {
 
     boxShadow: {
       sm: '0 1px 1px 0 rgba(116, 129, 141, 0.1)',
-      default: '0 2px 4px 0 rgba(0,0,0,0.10)',
+      DEFAULT: '0 2px 4px 0 rgba(0,0,0,0.10)',
       md: '0 4px 8px 0 rgba(0,0,0,0.12), 0 2px 4px 0 rgba(0,0,0,0.08)',
       lg: '0 15px 30px 0 rgba(0,0,0,0.11), 0 5px 15px 0 rgba(0,0,0,0.08)',
       inner: 'inset 0 2px 4px 0 rgba(0,0,0,0.06)',
@@ -743,88 +743,6 @@ module.exports = {
     stroke: {
       current: 'currentColor',
     },
-  },
-
-  /*
-  |-----------------------------------------------------------------------------
-  | Modules                  https://tailwindcss.com/docs/configuration#modules
-  |-----------------------------------------------------------------------------
-  |
-  | Here is where you control which modules are generated and what variants are
-  | generated for each of those modules.
-  |
-  | Currently supported variants:
-  |   - responsive
-  |   - hover
-  |   - focus
-  |   - focus-within
-  |   - active
-  |   - group-hover
-  |
-  | To disable a module completely, use `false` instead of an array.
-  |
-  */
-  variants: {
-    appearance: ['responsive'],
-    backgroundAttachment: ['responsive'],
-    backgroundColor: ['responsive', 'hover', 'focus'],
-    backgroundPosition: ['responsive'],
-    backgroundRepeat: ['responsive'],
-    backgroundSize: ['responsive'],
-    borderColor: ['responsive', 'hover'],
-    borderRadius: ['responsive'],
-    borderStyle: ['responsive'],
-    borderWidth: ['responsive'],
-    cursor: ['responsive'],
-    display: ['responsive'],
-    flexDirection: ['responsive'],
-    flexWrap: ['responsive'],
-    alignItems: ['responsive'],
-    alignSelf: ['responsive'],
-    justifyContent: ['responsive'],
-    alignContent: ['responsive'],
-    flex: ['responsive'],
-    flexGrow: ['responsive'],
-    flexShrink: ['responsive'],
-    float: ['responsive'],
-    fonts: ['responsive'],
-    fontWeight: ['responsive', 'hover'],
-    height: ['responsive'],
-    lineHeight: ['responsive'],
-    listStylePosition: ['responsive'],
-    listStyleType: ['responsive'],
-    margin: ['responsive'],
-    maxHeight: ['responsive'],
-    maxWidth: ['responsive'],
-    minHeight: ['responsive'],
-    minWidth: ['responsive'],
-    negativeMargin: ['responsive'],
-    opacity: ['responsive', 'hover', 'group-hover'],
-    overflow: ['responsive'],
-    padding: ['responsive'],
-    pointerEvents: ['responsive'],
-    position: ['responsive'],
-    inset: ['responsive'],
-    resize: ['responsive'],
-    tableLayout: ['responsive', 'hover', 'focus'],
-    boxShadow: ['responsive', 'hover'],
-    fill: [],
-    stroke: [],
-    textAlign: ['responsive'],
-    textColor: ['responsive', 'hover'],
-    fontSize: ['responsive'],
-    fontStyle: ['responsive', 'hover'],
-    fontSmoothing: ['responsive', 'hover'],
-    textDecoration: ['responsive', 'hover'],
-    textTransform: ['responsive', 'hover'],
-    letterSpacing: ['responsive'],
-    userSelect: ['responsive'],
-    verticalAlign: ['responsive'],
-    visibility: ['responsive'],
-    whitespace: ['responsive'],
-    wordBreak: ['responsive'],
-    width: ['responsive'],
-    zIndex: ['responsive'],
   },
 
   /*

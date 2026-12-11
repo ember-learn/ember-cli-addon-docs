@@ -15,7 +15,8 @@
         {{#each this.snippets as |snippet|}}
           <button {{on "click" (fn this.selectSnippet snippet)}}
             class="
-              docs-mr-4 docs-text-xs docs-no-underline outline-none
+              docs-mr-4 docs-text-xs docs-font-normal docs-tracking-normal
+              docs-no-underline outline-none
               hover:docs-text-grey-lighter
               {{if snippet.isActive
                 "docs-text-grey-lighter"

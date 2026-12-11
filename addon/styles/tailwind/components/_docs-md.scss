@@ -67,4 +67,6 @@
 
 .docs-md__hr {
   @apply docs-py-0 docs-my-8 docs-h-px docs-border-b;
+
+  box-sizing: content-box;
 }
